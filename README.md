@@ -97,20 +97,12 @@ docker-compose -f docker-compose-apps-qa.yml down
 ```
 ### Sample users
 
-DEF_SUPER = "superuser"
 DEF_ADM_SP = "admin.sp@app0.me"
 DEF_OP_SP = "operario.sp@app0.me"
-DEF_OP_SP = "h2@app0.me"
-DEF_PASSWORD1 = "abc123"
-DEF_PASSWORD2 = "cde123"
-DEF_PASSWORD1S = "pueingar3657"
 DEF_PASSWORD2S = "starpla2023DASH."
 
 ### Gitlab registry configurations
 
 Go to Settings -> Repository -> Deploy tokens
 
-pue_registry_deploy  gitlab+deploy-token-3460099   wMLxcc7XF5MMTBxNzUxz
-pue_operations       gitlab+deploy-token-3460107   LKLyfKuaaRutLT72Td77
-
-docker login -u gitlab+deploy-token-3460107 -p LKLyfKuaaRutLT72Td77 registry.gitlab.com
+docker login -u gitlab+deploy-token-xxxxxx -p LKLyfKuaaRutLT72Td77 registry.gitlab.com
