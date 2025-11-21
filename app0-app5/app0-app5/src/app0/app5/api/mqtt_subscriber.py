@@ -32,14 +32,13 @@ async def __service__(context: EventContext) -> Spawn[SensorMachine]:
             async with asyncio.timeout(86400):
                 active_topics = await _get_active_topics_to_subscribe(context)
                 async with aiomqtt.Client(mqtt_host, port=mqtt_port, keepalive=60) as client:
-                    async with client.messages() as messages:
-                        for active_topic in active_topics:
-                            print(f"=> subscribing to topic {active_topic}")
-                            await client.subscribe(active_topic)
-                        async for message in messages:
-                            sensor_message: SensorMachine = _parse_sensor_msg(message.topic, message.payload)
-                            if sensor_message:
-                                yield sensor_message
+                    for active_topic in active_topics:
+                        print(f"=> subscribing to topic {active_topic}")
+                        await client.subscribe(active_topic)
+                    async for message in client.messages:
+                        sensor_message: SensorMachine = _parse_sensor_msg(message.topic, message.payload)
+                        if sensor_message:
+                            yield sensor_message
         except aiomqtt.MqttError:
             logger.info(context, f'Connection lost; Reconnecting in {interval} seconds ...')
             await asyncio.sleep(interval)
