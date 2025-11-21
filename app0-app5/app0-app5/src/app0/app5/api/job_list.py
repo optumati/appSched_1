@@ -37,6 +37,10 @@ async def _get_jobs(es, query: Query, offset: int = 0, page_size: int = 20) -> S
     count: int
     sort_field = query.sort.field if query.sort else 'creation_date'
     sort_order = query.sort.order if query.sort else -1
+    
+    # Ensure sort_order is valid (1 or -1)
+    if sort_order not in [1, -1]:
+        sort_order = -1
 
     if query.flts:
         search_query = query.find_qry()
