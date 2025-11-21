@@ -16,8 +16,8 @@ install:
 	pip install -e ./app0-app5
 
 dev-deps-app0-admin:
-	pip install -e ../app0-admin/app0-admin && \
-	pip install -e ../app0-admin/plugins/platform-auth
+	pip install -e ./app0-admin/app0-admin && \
+	pip install -e ./app0-admin/plugins/platform-auth
 
 deps-app0-admin:
 	pip install -U app0.admin \

@@ -24,17 +24,22 @@ ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 WORKDIR /app
 ENV PATH=/app:$PATH
 
-COPY Makefile .
-COPY requirements.txt requirements.txt
-COPY requirements.lock requirements.lock
-RUN make deps-app0-admin
+# COPY app0-app5/ .
+COPY app0-admin/ ./app0-admin/
+
+
+COPY app0-app5/Makefile .
+COPY app0-app5/requirements.txt requirements.txt
+COPY app0-app5/requirements.lock requirements.lock
+RUN make dev-deps-app0-admin
 
 RUN pip install -r requirements.lock
 #prepare app files
-COPY app0-app5 app0-app5
-COPY plugins plugins
+COPY app0-app5/app0-app5 app0-app5
+COPY app0-app5/plugins plugins
 
-COPY app0-app5/build/run-app.sh run-app.sh
+COPY app0-app5/app0-app5/build/run-app.sh run-app.sh
+RUN chmod +x run-app.sh
 
 # install app
 RUN make 
@@ -59,7 +64,7 @@ RUN mkdir -p /app0-admin/.secrets
 
 WORKDIR /app
 ENV PATH="/app:$PATH"
-COPY app0-app5/build/update-openapi.sh .
+COPY app0-app5/app0-app5/build/update-openapi.sh .
 
 ENV REDIS_URL="redis://localhost:6379"
 ENV LOGS_LEVEL='INFO'

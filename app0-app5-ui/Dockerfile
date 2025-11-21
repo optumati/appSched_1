@@ -2,8 +2,8 @@ FROM node:16.19 as build-stage
 # RUN apk --no-cache add --virtual native-deps \
 #     g++ gcc libgcc libstdc++ linux-headers make python autoconf automake
 
-ADD package.json /tmp/package.json
-ADD package-lock.json /tmp/package-lock.json
+ADD app0-app5-ui/package.json /tmp/package.json
+ADD app0-app5-ui/package-lock.json /tmp/package-lock.json
 
 # ADD yarn.lock /tmp/yarm.lock
 # RUN CYPRESS_INSTALL_BINARY=0 cd /tmp && yarn --frozen-lockfile --network-timeout 100000
@@ -12,7 +12,11 @@ RUN CYPRESS_INSTALL_BINARY=0 cd /tmp && npm install --legacy-peer-deps
 RUN mkdir -p /app && cp -a /tmp/node_modules /app/
 
 WORKDIR /app
-COPY . .
+#COPY . .
+
+COPY app0-app5-ui/ .
+# COPY app0-admin/ ./app0-admin/
+
 RUN SILENT=0 npm run build
 
 
@@ -21,8 +25,8 @@ FROM nginx:mainline-alpine as production-stage
 ENV TZ="America/Buenos_Aires"
 # Copy the respective nginx configuration files
 COPY --from=build-stage /app/dist /app
-COPY nginx/nginx.conf /etc/nginx/nginx.conf
-COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY app0-app5-ui/nginx/nginx.conf /etc/nginx/nginx.conf
+COPY app0-app5-ui/nginx/default.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
 

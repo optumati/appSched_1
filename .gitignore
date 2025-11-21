@@ -198,3 +198,4 @@ docker/html/
 .~lock*
 app0-app6/temp_nasa.json
 app0-app5/csv_store/*.csv
+.aider*
