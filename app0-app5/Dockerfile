@@ -27,7 +27,6 @@ ENV PATH=/app:$PATH
 # COPY app0-app5/ .
 COPY app0-admin/ ./app0-admin/
 
-
 COPY app0-app5/Makefile .
 COPY app0-app5/requirements.txt requirements.txt
 COPY app0-app5/requirements.lock requirements.lock

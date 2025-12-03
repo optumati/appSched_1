@@ -136,6 +136,38 @@ services:
     ports:
       - 8026:8026
 
+  app0-app5-job:
+    build:
+      context: ..
+      dockerfile: ./app0-app5/Dockerfile.job
+      args:
+        ENGINE_VERSION: ${ENGINE_VERSION}
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - app0-log-hopeit:/var/log/hopeit
+      - app0-secrets:/app0-admin/.secrets
+    environment:
+      REDIS_URL: ${REDIS_URL}
+      LOGS_LEVEL: ${LOGS_LEVEL}
+      LOGS_PATH: ${LOGS_PATH}
+      MONGO_URL: ${MONGO_URL}
+      MONGO_DB: ${MONGO_DB}
+      APP0_ADMIN_API_URL: ${APP0_ADMIN_API_URL}
+      APP0_ADMIN_URL: ${APP0_ADMIN_URL}
+      OBJECT_STORAGE_ACCESS_KEY_ID: ${OBJECT_STORAGE_ACCESS_KEY_ID}
+      OBJECT_STORAGE_SECRET_ACCESS_KEY: ${OBJECT_STORAGE_SECRET_ACCESS_KEY}
+      OBJECT_STORAGE_ENDPOINT_URL: ${OBJECT_STORAGE_ENDPOINT_URL}
+      OBJECT_STORAGE_SSL: ${OBJECT_STORAGE_SSL}
+      MQTT_HOST: ${MQTT_HOST}
+      MQTT_PORT: ${MQTT_PORT}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+      DOMAIN: ${DOMAIN}
+      PYTHONUNBUFFERED: 1
+    ports:
+      - 8036:8036
+
   app0-app5-ui:
     build:
       context: ..
